@@ -40,7 +40,7 @@ Raunt, torba ve gölge boks antrenmanı için yapılmış bir round zamanlayıc�
 Node.js 20 veya üstü gerekiyor.
 
 ```bash
-git clone https://github.com/KULLANICI_ADIN/raunt.git
+git clone https://github.com/ekintekturk/raunt.git
 cd raunt
 npm install
 npm run dev
