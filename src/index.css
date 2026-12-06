@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource/bebas-neue";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Bebas Neue", "Impact", sans-serif;
+
+  --color-ink: #141210;
+  --color-canvas: #1c1917;
+  --color-panel: #24201c;
+  --color-line: #36302a;
+  --color-bone: #f2ead8;
+  --color-dust: #a39b8b;
+  --color-work: #e8432e;
+  --color-rest: #3fb68b;
+  --color-prep: #f0b429;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Combo text pops in each time a new combo is called */
+@keyframes combo-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.combo-in {
+  animation: combo-in 180ms ease-out;
+}
+
+input[type="range"] {
+  accent-color: var(--color-work);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combo-in {
+    animation: none;
+  }
+}
