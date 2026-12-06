@@ -2,7 +2,6 @@
 
 Raunt, torba ve gölge boks antrenmanı için yapılmış bir round zamanlayıcısı. Round sırasında kombinasyonları sesli okur ("jab, cross, hook"), zili ve son saniye uyarısını çalar, biten antrenmanları bir günlükte tutar. Sunucu yok, bütün veriler tarayıcının **LocalStorage**'ında saklanıyor.
 
-> Web Geliştirme + Yapay Zeka eğitim programının 2. hafta projesi.
 
 **Canlı demo:** _buraya Netlify linkini ekle_
 
