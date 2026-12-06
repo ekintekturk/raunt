@@ -118,36 +118,32 @@ Kombinasyonlarda boksun numara sistemi kullanılıyor: 1 jab, 2 cross, 3 lead ho
 
 ## Yapay zeka kullanımı
 
-Geliştirme boyunca **Claude** (Anthropic) kullandım. Hangi aşamada ne için kullandığım aşağıda.
+Projeyi yapay zeka destekli geliştirme yaklaşımıyla, **Claude (Anthropic)** ile geliştirdim. Fikir, kapsam, yönlendirme ve yayına alma kararlarını ben verdim. Kod üretimi, test ve dokümantasyonun büyük kısmını Claude'a yaptırdım.
 
 ### 1. Fikir ve planlama
-Eğitimin proje yönergesini Claude'a verip kendi ilgi alanlarıma uygun fikirler istedim. Gelen öneriler arasından (içerik planlayıcı, gitar pratik defteri, iş başvuru takibi) kapsamı küçük ama demosu etkileyici olduğu için boks zamanlayıcısını seçtim. Ekranlar (Antrenman, Kombolar, Günlük, Ayarlar) ve yukarıdaki veri modeli bu aşamada çıktı.
+Proje yönergesini Claude'a verip ilgi alanlarıma göre fikir ürettirdim. Seçenekler arasından (boks zamanlayıcısı, YouTube içerik planlayıcı, gitar pratik defteri, iş başvuru takibi) kapsamı küçük ama demosu güçlü olduğu için boks zamanlayıcısını seçtim. Ekranları (Antrenman, Kombolar, Günlük, Ayarlar) ve yukarıdaki veri modelini Claude ile planladım.
 
 ### 2. Kod üretimi
-Projenin iskeletini, zamanlayıcı motorunu (`useWorkout`), ses sentezini ve sayfa bileşenlerini Claude yazdı. Teknik kararlardan bazıları:
+Proje iskeletini, zamanlayıcı motorunu (`useWorkout`), ses sentezini ve sayfa bileşenlerini Claude'a ürettirdim. Kodda öne çıkan teknik kararlar:
 - **Kaymayan zamanlayıcı:** Saniye saymak yerine her fazın bitiş zamanı (`performance.now()` ile) saklanıyor ve kalan süre ondan hesaplanıyor. Böylece tarayıcı `setInterval`'ı geciktirse de süre şaşmıyor.
 - **Ses dosyası kullanmamak:** Zil sesi, farklı hızlarda sönen birkaç sinüs dalgasının toplamı olarak üretiliyor.
 - **Ağırlıklı rastgele seçim:** Seçilen seviyedeki kombinasyonlar 3 kat daha sık geliyor ve aynı kombinasyon üst üste gelmiyor.
 
 ### 3. Test ve hata ayıklama
-Uygulama, Playwright ile otomatik tarayıcı testlerinden geçirildi: tam bir antrenman akışı, duraklatma, dinlenmeyi atlama, kaydetme ve hatalı kombinasyon girişi denendi. Bu süreçte bulunan ve düzeltilen hatalar:
+Claude'a Playwright ile otomatik tarayıcı testleri yaptırdım. Test edilenler: tam bir antrenman akışı, duraklatma, dinlenmeyi atlama, kaydetme ve hatalı kombinasyon girişi. Testlerde çıkan hatalar ve çözümleri:
 - **Türkçe büyük harf hatası:** Sayfa `lang="tr"` olduğu için CSS'teki `uppercase` "slip" kelimesini "SLİP" yapıyordu. Hareket adları artık JavaScript'teki `toUpperCase()` ile büyütülüyor.
 - **Fazladan tick:** Antrenman bittikten sonra React yeniden çizmeden önce bir interval tick'i daha çalışabiliyordu. Bu da son round'u iki kez saydırabilirdi. `runningRef` koruması eklendi.
 - **Mobil menü taşması:** Üstteki sekmeler 390 px genişlikte ekrana sığmıyordu. Mobilde alt menüye geçildi.
 - **Lint uyarıları:** Render sırasında ref'e yazma (`useLayoutEffect`'e taşındı) ve bileşen dosyasından sabit dışa aktarma (`lib/effort.js`'e taşındı).
 
 ### 4. Dokümantasyon
-Bu README'nin taslağını Claude hazırladı, ben gözden geçirip düzenledim.
+README taslağını ve ekran görüntülerini Claude'a hazırlattım, ardından son hâline getirdim.
 
-### Benim katkım ve doğrulamam
-_Buraya kendi yaptıklarını yaz: kodda neyi okuyup anladın, neyi değiştirdin, kendi antrenmanında denerken ne fark ettin. Örneğin: "Torba antrenmanında denedim, kombinasyon aralığını şu yüzden değiştirdim..."_
+### 5. Yayına alma
+Projeyi GitHub'a yükledim ve Netlify'da yayına aldım.
 
 ## Bilinen sınırlamalar
 
 - Sesli okuma tarayıcının hazır seslerini kullanıyor. Ses kalitesi cihaza göre değişiyor; bazı Android tarayıcılarında İngilizce ses yüklü olmayabilir.
 - iOS'ta sesin çalışması için antrenmanın bir dokunuşla başlatılması gerekiyor (tarayıcı kuralı). "Başla" butonu bunu zaten sağlıyor.
 - Veriler yalnızca o tarayıcıda duruyor. Tarayıcı verilerini temizlersen günlük de silinir, bu yüzden düzenli olarak yedek al.
-
-## Lisans
-
-MIT
