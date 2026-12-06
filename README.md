@@ -2,8 +2,7 @@
 
 Raunt, torba ve gölge boks antrenmanı için yapılmış bir round zamanlayıcısı. Round sırasında kombinasyonları sesli okur ("jab, cross, hook"), zili ve son saniye uyarısını çalar, biten antrenmanları bir günlükte tutar. Sunucu yok, bütün veriler tarayıcının **LocalStorage**'ında saklanıyor.
 
-
-**Canlı demo:** _buraya Netlify linkini ekle_
+**Canlı demo:** [raunt.netlify.app](https://raunt.netlify.app)
 
 ![Round ekranı](docs/round.png)
 
